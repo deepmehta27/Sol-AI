@@ -5,4 +5,8 @@ path = "agents/firecrawl"
 path = "agents/github"
 
 [[local-agent]]
+path = "agents/founder"
+
+[[local-agent]]
 path = "agents/interface"
+

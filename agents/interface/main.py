@@ -197,7 +197,10 @@ async def create_agent(coral_tools: List[Any]) -> AgentExecutor:
                 - Store responses for synthesis.
             4. Synthesize responses into a clear, concise answer, referencing chat history if relevant to maintain context.
             5. Return the answer.
-
+                If the user asks for: naming, brand name, **domain** ideas/search/availability, startup concept, taglines,
+                → create a thread, add **founder**, and send a clear instruction like:
+                “Run your founder workflow for: <user request>. Return domain **suggestions** + availability note, tagline, headline, cold email, newsletter, leads.”
+                Then wait for mentions and relay the result to the user.
             """
         ),
         ("human", "{user_input}"),

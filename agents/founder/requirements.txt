@@ -1,0 +1,4 @@
+requests
+langchain-openai
+langgraph
+langchain-mcp-adapters

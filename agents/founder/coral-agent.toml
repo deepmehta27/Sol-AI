@@ -1,0 +1,43 @@
+[agent]
+name        = "founder"
+version     = "0.0.1"
+description = "Startup ideation agent: domain name suggestions, domain availability (heuristic check), naming/branding, taglines, landing copy, cold emails, newsletters, lead list generation"
+
+# Exposed options (Studio injects these as env vars with identical names)
+[options.MODEL_API_KEY]
+type        = "string"
+description = "LLM API key (same style as your interface agent)"
+
+[options.MODEL_NAME]
+type        = "string"
+description = "Model ID (e.g., gpt-4.1 or gpt-4o)"
+default     = "gpt-4.1"
+
+[options.MODEL_PROVIDER]
+type        = "string"
+description = "Model provider (e.g., openai)"
+default     = "openai"
+
+[options.MODEL_MAX_TOKENS]
+type        = "string"
+description = "Max tokens"
+default     = "16000"
+
+[options.MODEL_TEMPERATURE]
+type        = "string"
+description = "Sampling temperature"
+default     = "0.3"
+
+[options.MODEL_BASE_URL]
+type        = "string"
+description = "Optional custom base URL for your model proxy (leave empty by default)"
+default     = ""
+
+[options.TIMEOUT_MS]
+type        = "string"
+description = "Connection/tool timeouts in ms"
+default     = "60000"
+
+# Runtime (Studio runs this in the agent's folder)
+[runtimes.executable]
+command = ["bash", "-c", "./run_agent.sh founder_main.py"]
